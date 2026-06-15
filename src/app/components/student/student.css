@@ -1,0 +1,90 @@
+/* Page background */
+body {
+    background: #f4f6f9;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Card styling override */
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Keep yellow theme but soften it */
+.bg-warning {
+    background: linear-gradient(135deg, #ffe08a, #ffd24d) !important;
+}
+
+/* Card header */
+.card-header {
+    background: rgba(0, 0, 0, 0.15);
+    border-bottom: none;
+    padding: 12px 16px;
+}
+
+.card-header h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    color: #1f1f1f;
+}
+
+/* Table styling */
+.table {
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+}
+
+.table thead {
+    background: #212529;
+    color: white;
+}
+
+.table tbody tr:hover {
+    background: #fff3cd;
+    transition: 0.2s ease-in-out;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 6px 12px;
+}
+
+/* Form inputs */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 10px;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-control:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+}
+
+/* Form labels */
+.form-label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #333;
+}
+
+/* Card shadow improvement */
+.shadow {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Button group spacing */
+.d-flex.gap-2 .btn {
+    flex: 1;
+}
+
+/* Make layout a bit tighter */
+.container {
+    max-width: 1200px;
+}
