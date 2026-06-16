@@ -44,7 +44,9 @@
 
                       <td>
                         <button class="btn btn-sm btn-primary" (click)="onEdit(item)">Edit</button>
-                        <button class="btn btn-sm btn-danger">Delete</button>
+                        <button class="btn btn-sm btn-danger" (click)="onDelete(item)">
+                          Delete
+                        </button>
                       </td>
                     </tr>
                   }

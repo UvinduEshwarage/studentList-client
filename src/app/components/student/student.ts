@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { form } from '@angular/forms/signals';
+import { Title } from '@angular/platform-browser';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -40,21 +42,64 @@ export class Student implements OnInit {
       }
     })
   }
-  onSaveStudent(){
-    this.http.post("https://localhost:7282/api/StudentMaster",this.studentObj).subscribe({
-      next: (result:any) => {
-        
+  onSaveStudent() {
+  this.http.post(
+    "https://localhost:7282/api/StudentMaster",
+    this.studentObj
+  ).subscribe({
+    next: (result: any) => {
+
+      // Reload student list
+      this.getAllStudents();
+
+      // Reset form object
+      this.studentObj = {
+        studentId: 0,
+        studentName: '',
+        email: '',
+        mobileNo: ''
+      };
+
+      Swal.fire({
+        icon: 'success',
+        title: 'Success',
+        text: 'Student saved successfully!'
+      });
+    },
+    error: (error) => {
+      console.log(error);
+      console.log(error.error.errors);
+
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Failed to save student!'
+      });
+    }
+  });
+}
+  onEdit(student:any){
+    this.studentObj = {...student};
+  }
+  onDelete(student:any){
+    this.http.delete(`https://localhost:7282/api/StudentMaster/${student.studentId}`).subscribe({
+      next: (res:any) => {
+        Swal.fire({
+          icon: 'success',
+          title: 'Success',
+          text: 'Student deleted successfully!',
+          confirmButtonText: 'OK'
+        });
         this.getAllStudents();
       },
       error:(error)=>{
-        console.log(error);
-        console.log(error.error.errors);
-        
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Failed to delete student!',
+        })
       }
-    })
-  }
-  onEdit(student:any){
-    this.studentObj = {...student};
+    });
   }
   onUpdateStudent(){
     this.http.put("https://localhost:7282/api/StudentMaster",
